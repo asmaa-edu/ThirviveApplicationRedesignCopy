@@ -1,0 +1,10 @@
+{
+  "description": "This interactive financial platform empowers businesses to visualize and manage cash flow through a large isometric map, enabling informed decision-making and scenario planning.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

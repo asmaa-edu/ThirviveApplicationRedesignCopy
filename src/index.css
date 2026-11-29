@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --color-bg: #030917;
+  --color-deep: #050b1a;
+  --color-shell: #050d20;
+  --color-panel: #0a1530;
+  --color-panel2: #0d1b3d;
+  --color-raise: #11214a;
+  --color-line: #17306b;
+  --color-line2: #12285a;
+  --color-tx: #e8f0ff;
+  --color-sub: #b9c7e8;
+  --color-mu: #8ea3cb;
+  --color-cy: #22d3ee;
+  --color-gr: #22e0a0;
+  --color-rd: #ff5a5f;
+  --color-am: #f5b02e;
+  --color-yl: #f5d34a;
+  --color-or: #ff8a3d;
+  --color-bl: #2f7bff;
+  --color-vi: #8b5cf6;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--color-bg);
+  color: var(--color-tx);
+  font: 500 13px/1.35 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+  overflow: hidden;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+:focus-visible {
+  outline: 2px solid var(--color-cy);
+  outline-offset: 2px;
+}
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #1e3a7a transparent;
+}
+.card {
+  background: linear-gradient(160deg, #0d1b3d, #08122a);
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+}
+.glass {
+  background: rgba(6, 15, 36, 0.88);
+  border: 1px solid #1c3a78;
+  backdrop-filter: blur(8px);
+}
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(139, 92, 246, 0.16) 0 6px, transparent 6px 12px);
+}
+input[type='range'] {
+  accent-color: var(--color-cy);
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+  }
+}
+.pulse {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+.toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .toast-in {
+    animation: none;
+  }
+}
